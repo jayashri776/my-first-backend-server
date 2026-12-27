@@ -1,59 +1,75 @@
-# my-first-server
-A simple JSON server built using Node.js and Express
-# Task 02 – Validation and Error Handling
+# Database Layer with Migrations
 
-## Project Description
-This project is a simple backend server built using Node.js and Express.js.
+## Project Overview
+This project uses Node.js, Express.js, SQLite and Knex.js to create an API backed by a real database.
 
-Task 02 adds request body validation and centralized error handling to the API.
+The database schema is managed using migration files, and sample student records are inserted using a seed script.
 
 ## Technologies Used
 - Node.js
 - Express.js
+- SQLite
+- Knex.js
 - Zod
+- Thunder Client
 
-## Features
-- Schema validation using Zod.
-- Validation of name, email and age.
-- Central error-handling middleware.
-- Clear JSON error responses.
-- No stack traces exposed in API responses.
-- 404 handling for unknown routes.
+## Installation
 
-## API Routes
+Install the required packages:
 
-|Method| Endpoint   |   Description              |
-| GET |     /       |   Home                     |
-| GET | /about      | Project information        |
-| GET | /students   | Student list               |
-| GET | /courses    | Course list                |
-| POST|  /users     | Create user with validation|
+```bash
+npm install
+```
 
+## Database Setup
 
-## How to Run
+Run migrations to create the database tables:
 
-1. Clone the repository.
-2. Install dependencies:
+```bash
+npx knex migrate:latest
+```
 
-   `npm install`
+Insert sample student records:
 
-3. Start the server:
+```bash
+npx knex seed:run
+```
 
-   `node server.js`
+## API Endpoints
 
-4. Open `http://localhost:3000` in your browser.
+| Method | Endpoint | Description |
+| GET | /students | Get all students |
+| POST | /students | Add a new student |
+| GET | /courses | Get courses |
+| POST | /users | Validate and create a user response |
 
-## Testing
+## Sample Student Data
 
-Valid user data returns **201 Created**.
+- Arun
+- Priya
+- Kumar
 
-Invalid user data returns **400 Bad Request** with JSON validation errors.
+## Database Features
 
-Unknown routes return **404 Not Found**.
+- SQLite database integration.
+- Migration files for table creation.
+- Seed script for sample data.
+- Parameterised database queries using Knex.
+- Input validation using Zod.
 
-## Error Handling
+## Rebuild Database from Scratch
 
-A centralized Express error-handling middleware returns JSON error responses without exposing stack traces.
+Run:
 
-## Author
-[jayashri v]
+```bash
+npx knex migrate:rollback
+npx knex migrate:latest
+npx knex seed:run
+```
+
+## Conclusion
+
+Successfully developed an Express API connected to an SQLite database. Database tables can be created through migrations, and sample data can be inserted through seed scripts.
+
+Author
+[jayashri]

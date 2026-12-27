@@ -1,6 +1,9 @@
 
 const express = require("express");
 const { z } = require("zod");
+const knexConfig = require("./knexfile");
+
+const db = require("knex")(knexConfig.development);
 
 const app = express();
 const PORT = 3000;
@@ -29,10 +32,16 @@ app.get("/about", (req, res) => {
 });
 
 
-app.get("/students", (req, res) => {
-    res.json({
-        students: ["Arun", "Priya", "Kumar"]
-    });
+app.get("/students", async (req, res, next) => {
+    try {
+        const students = await db("students").select("*");
+
+        res.json({
+            students: students
+        });
+    } catch (err) {
+        next(err);
+    }
 });
 
 
@@ -40,6 +49,40 @@ app.get("/courses", (req, res) => {
     res.json([
         "C++", "Java", "Python", "Web Technology"
     ]);
+});
+const studentSchema = z.object({
+    name: z.string().min(1, "Name is required"),
+    email: z.string().email("Invalid email address"),
+    age: z.number().min(1, "Age must be at least 1")
+});
+
+app.post("/students", async (req, res, next) => {
+    try {
+        const result = studentSchema.safeParse(req.body);
+
+        if (!result.success) {
+            const error = new Error("Validation failed");
+            error.status = 400;
+            error.details = result.error.issues.map(
+                issue => issue.message
+            );
+            return next(error);
+        }
+
+        const [id] = await db("students").insert(result.data);
+
+        const student = await db("students")
+            .where({ id })
+            .first();
+
+        res.status(201).json({
+            message: "Student added successfully",
+            student
+        });
+
+    } catch (err) {
+        next(err);
+    }
 });
 
 app.post("/users", (req, res, next) => {
