@@ -1,9 +1,7 @@
-# Database Layer with Migrations
+# My First Backend Server
 
-## Project Overview
-This project uses Node.js, Express.js, SQLite and Knex.js to create an API backed by a real database.
-
-The database schema is managed using migration files, and sample student records are inserted using a seed script.
+## Project Description
+A Node.js and Express backend API with SQLite database integration, user authentication, and task management.
 
 ## Technologies Used
 - Node.js
@@ -11,65 +9,73 @@ The database schema is managed using migration files, and sample student records
 - SQLite
 - Knex.js
 - Zod
-- Thunder Client
+- bcryptjs
+- JSON Web Token (JWT)
+- Jest
+- Supertest
+
+## Features
+- User registration
+- Password hashing using bcrypt
+- User login with JWT authentication
+- Protected API routes
+- Create, read, update and delete tasks
+- User-specific task access
+- Request validation and error handling
+- Automated API tests
 
 ## Installation
 
-Install the required packages:
+1. Clone the repository:
+   `git clone https://github.com/jayashri776/my-first-backend-server.git`
 
-```bash
-npm install
-```
+2. Open the project folder:
+   `cd my-first-backend-server`
 
-## Database Setup
+3. Install dependencies:
+   `npm install`
 
-Run migrations to create the database tables:
+4. Create a `.env` file in the project root and add:
+   `JWT_SECRET=your_strong_secret_key`
 
-```bash
-npx knex migrate:latest
-```
+5. Run database migrations:
+   `npx knex migrate:latest`
 
-Insert sample student records:
+6. Start the server:
+   `node server.js`
 
-```bash
-npx knex seed:run
-```
+The server runs on port 3000.
+
+## Run Tests
+
+Run automated tests using:
+
+`npm test`
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-| GET | /students | Get all students |
-| POST | /students | Add a new student |
-| GET | /courses | Get courses |
-| POST | /users | Validate and create a user response |
+|---|---|---|
+| GET | / | Home message |
+| GET | /about | Project information |
+| POST | /register | Register a user |
+| POST | /login | Login |
+| GET | /tasks | View your tasks |
+| POST | /tasks | Create a task |
+| PUT | /tasks/:id | Update a task |
+| DELETE | /tasks/:id | Delete a task |
+| GET | /students | View students |
+| POST | /students | Add a student |
+| GET | /courses | View courses |
 
-## Sample Student Data
+## Security
+- Passwords are stored as bcrypt hashes.
+- JWT authentication protects task routes.
+- Users can access only their own tasks.
+- Environment secrets are stored in `.env` and should not be committed.
 
-- Arun
-- Priya
-- Kumar
-
-## Database Features
-
-- SQLite database integration.
-- Migration files for table creation.
-- Seed script for sample data.
-- Parameterised database queries using Knex.
-- Input validation using Zod.
-
-## Rebuild Database from Scratch
-
-Run:
-
-```bash
-npx knex migrate:rollback
-npx knex migrate:latest
-npx knex seed:run
-```
-
-## Conclusion
-
-Successfully developed an Express API connected to an SQLite database. Database tables can be created through migrations, and sample data can be inserted through seed scripts.
+## Testing
+Automated tests are written using Jest and Supertest.
 
 Author
 [jayashri]
